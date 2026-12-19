@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Log in · LinkLite</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="auth-bg">
+    <nav class="nav">
+      <a class="brand" href="/">◈ LinkLite</a
+      ><a href="/register.html">Create account</a>
+    </nav>
+    <main class="auth-card">
+      <span class="eyebrow">WELCOME BACK</span>
+      <h1>Log in to LinkLite</h1>
+      <p class="muted">Your links and insights are waiting.</p>
+      <form id="loginForm">
+        <label>Email</label><input id="email" type="email" required /><label
+          >Password</label
+        ><input id="password" type="password" required /><button
+          class="btn full"
+        >
+          Log in
+        </button>
+        <p id="message" class="message"></p>
+      </form>
+      <p class="muted center">
+        New to LinkLite? <a href="/register.html">Create an account</a>
+      </p>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

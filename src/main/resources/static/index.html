@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LinkLite — Short links, clear insights</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <nav class="nav">
+      <a class="brand" href="/">◈ LinkLite</a>
+      <div>
+        <a href="/login.html">Log in</a
+        ><a class="btn small" href="/register.html">Create account</a>
+      </div>
+    </nav>
+    <main class="hero">
+      <span class="eyebrow">LINK MANAGEMENT, SIMPLIFIED</span>
+      <h1>Short links.<br /><em>Clear insights.</em></h1>
+      <p class="lead">
+        Turn long URLs into memorable links and understand what happens after
+        you share them.
+      </p>
+      <section class="panel">
+        <form id="shortenForm">
+          <label for="longUrl">Paste your destination URL</label
+          ><input
+            id="longUrl"
+            type="url"
+            placeholder="https://example.com/your/very/long/link"
+            required
+          />
+          <div class="inline-fields">
+            <div>
+              <label for="alias">Custom alias <span>(optional)</span></label
+              ><input
+                id="alias"
+                placeholder="my-link"
+                minlength="3"
+                maxlength="30"
+              />
+            </div>
+            <div>
+              <label for="expiresAt">Expiration <span>(optional)</span></label
+              ><input id="expiresAt" type="datetime-local" />
+            </div>
+          </div>
+          <button class="btn full" type="submit">
+            Shorten URL <span>→</span>
+          </button>
+          <p class="hint">Create an account to save and manage your links.</p>
+        </form>
+        <div id="result" class="result hidden"></div>
+      </section>
+      <div class="features">
+        <div>
+          <b>↗ Smart redirects</b><span>Fast, reliable 302 redirects</span>
+        </div>
+        <div>
+          <b>◷ Click analytics</b><span>Understand link performance</span>
+        </div>
+        <div><b>▦ QR codes</b><span>Make every link scannable</span></div>
+      </div>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

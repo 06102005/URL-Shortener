@@ -1,0 +1,144 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dashboard · LinkLite</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <nav class="nav">
+      <a class="brand" href="/">◈ LinkLite</a>
+      <div>
+        <span id="welcome" class="muted"></span
+        ><button id="logout" class="btn small ghost">Log out</button>
+      </div>
+    </nav>
+    <main class="dash">
+      <div class="dash-head">
+        <div>
+          <span class="eyebrow">YOUR WORKSPACE</span>
+          <h1>Dashboard</h1>
+          <p class="muted">Manage your links and track their performance.</p>
+        </div>
+        <button id="newLinkBtn" class="btn">＋ New link</button>
+      </div>
+      <section class="stats">
+        <article>
+          <span>Total links</span><strong id="totalUrls">—</strong>
+        </article>
+        <article>
+          <span>Total clicks</span><strong id="totalClicks">—</strong>
+        </article>
+        <article>
+          <span>Active links</span><strong id="activeLinks">—</strong>
+        </article>
+        <article>
+          <span>Expired / disabled</span><strong id="inactiveLinks">—</strong>
+        </article>
+      </section>
+      <section class="panel create-panel hidden" id="createPanel">
+        <h2>Create a short link</h2>
+        <form id="createForm">
+          <label>Destination URL</label
+          ><input
+            id="newUrl"
+            type="url"
+            required
+            placeholder="https://example.com"
+          />
+          <div class="inline-fields">
+            <div>
+              <label>Custom alias (optional)</label
+              ><input id="newAlias" placeholder="my-link" />
+            </div>
+            <div>
+              <label>Expiration (optional)</label
+              ><input id="newExpiry" type="datetime-local" />
+            </div>
+          </div>
+          <button class="btn">Create link</button>
+          <button type="button" id="cancelCreate" class="btn ghost">
+            Cancel
+          </button>
+          <p id="createMessage" class="message"></p>
+        </form>
+      </section>
+      <section class="panel table-panel">
+        <div class="table-head">
+          <div>
+            <h2>Your links</h2>
+            <p class="muted">All your shortened URLs in one place.</p>
+          </div>
+          <input id="search" class="search" placeholder="Search links…" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Destination / short link</th>
+                <th>Created</th>
+                <th>Expires</th>
+                <th>Clicks</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="urlRows">
+              <tr>
+                <td colspan="6" class="empty">Loading your links…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="emptyState" class="empty hidden">
+          No links yet. Create your first short link above.
+        </p>
+      </section>
+    </main>
+    <div id="modal" class="modal hidden">
+      <div class="modal-card">
+        <button id="closeModal" class="close">×</button>
+        <h2>Link analytics</h2>
+        <p id="modalUrl" class="muted"></p>
+        <div class="stats compact">
+          <article>
+            <span>Total clicks</span><strong id="modalClicks">0</strong>
+          </article>
+        </div>
+        <h3>Daily clicks</h3>
+        <div id="dailyStats" class="bars"></div>
+        <h3>Devices</h3>
+        <div id="deviceStats" class="muted"></div>
+        <img id="qrImage" class="qr hidden" alt="QR code" /><a
+          id="qrDownload"
+          class="btn ghost hidden"
+          download="linklite-qr.png"
+          >Download QR PNG</a
+        >
+      </div>
+    </div>
+    <div id="reactivateModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="reactivateTitle">
+      <div class="modal-card reactivate-card">
+        <button id="closeReactivate" class="close" type="button" aria-label="Close">×</button>
+        <span class="eyebrow">LINK EXPIRED</span>
+        <h2 id="reactivateTitle">Bring your link back</h2>
+        <p class="muted">Choose a new expiry date to make this link available again, or remove the expiry entirely.</p>
+        <div class="reactivate-url" id="reactivateShortUrl"></div>
+        <form id="reactivateForm">
+          <input type="hidden" id="reactivateLinkId" />
+          <label for="reactivateExpiry">New expiration date and time</label>
+          <input id="reactivateExpiry" type="datetime-local" />
+          <label class="check-row"><input id="reactivateNoExpiry" type="checkbox" /> No expiration — keep this link active until I disable it</label>
+          <p id="reactivateMessage" class="message" role="alert"></p>
+          <div class="modal-actions">
+            <button id="cancelReactivate" type="button" class="btn ghost">Cancel</button>
+            <button id="confirmReactivate" type="submit" class="btn">Reactivate link</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
